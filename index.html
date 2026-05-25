@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Demo</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+    }
+
+    /* HEADER */
+    .topbar{
+      background:#ee4d2d;
+      color:white;
+      padding:10px 40px;
+    }
+
+    .topbar-top{
+      display:flex;
+      justify-content:space-between;
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    .topbar-top a{
+      color:white;
+      text-decoration:none;
+      margin-right:10px;
+    }
+
+    .header-main{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .logo{
+      font-size:34px;
+      font-weight:bold;
+      width:200px;
+    }
+
+    .search-box{
+      flex:1;
+      display:flex;
+      background:white;
+      border-radius:4px;
+      overflow:hidden;
+      height:42px;
+    }
+
+    .search-box input{
+      flex:1;
+      border:none;
+      outline:none;
+      padding:0 15px;
+      font-size:15px;
+    }
+
+    .search-box button{
+      width:70px;
+      border:none;
+      background:#fb5533;
+      color:white;
+      cursor:pointer;
+      font-size:18px;
+    }
+
+    .cart{
+      font-size:30px;
+      cursor:pointer;
+    }
+
+    /* BANNER */
+    .banner{
+      max-width:1200px;
+      margin:20px auto;
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:10px;
+    }
+
+    .banner-left{
+      background:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop') center/cover;
+      height:250px;
+      border-radius:5px;
+    }
+
+    .banner-right{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .small-banner{
+      flex:1;
+      border-radius:5px;
+      background-size:cover;
+      background-position:center;
+    }
+
+    .banner1{
+      background-image:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop');
+    }
+
+    .banner2{
+      background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop');
+    }
+
+    /* MENU */
+    .menu{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:10px;
+    }
+
+    .menu-item{
+      background:white;
+      padding:20px;
+      text-align:center;
+      border-radius:5px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .menu-item:hover{
+      transform:translateY(-3px);
+      box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .menu-item .icon{
+      font-size:30px;
+      margin-bottom:10px;
+    }
+
+    /* PRODUCTS */
+    .section{
+      max-width:1200px;
+      margin:25px auto;
+    }
+
+    .section-title{
+      background:white;
+      padding:15px;
+      border-left:5px solid #ee4d2d;
+      font-size:22px;
+      font-weight:bold;
+      margin-bottom:15px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:15px;
+    }
+
+    .product{
+      background:white;
+      border-radius:5px;
+      overflow:hidden;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .product:hover{
+      transform:translateY(-4px);
+      box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .product img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .product-content{
+      padding:10px;
+    }
+
+    .product-name{
+      font-size:14px;
+      height:40px;
+      overflow:hidden;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#ee4d2d;
+      font-size:20px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .sold{
+      color:#777;
+      font-size:13px;
+    }
+
+    /* FOOTER */
+    footer{
+      margin-top:40px;
+      background:white;
+      padding:30px;
+      text-align:center;
+      color:#777;
+    }
+
+    @media(max-width:1000px){
+      .products{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .menu{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .banner{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:600px){
+      .products{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .menu{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .topbar{
+        padding:10px;
+      }
+
+      .logo{
+        width:auto;
+        font-size:24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="topbar">
+
+    <div class="topbar-top">
+      <div>
+        <a href="#">Kênh Người Bán</a>
+        <a href="#">Tải App</a>
+      </div>
+
+      <div>
+        <a href="#">Đăng Ký</a>
+        <a href="#">Đăng Nhập</a>
+      </div>
+    </div>
+
+    <div class="header-main">
+
+      <div class="logo">SHOP DEMO</div>
+
+      <div class="search-box">
+        <input type="text" placeholder="Tìm kiếm sản phẩm..." />
+        <button>🔍</button>
+      </div>
+
+      <div class="cart">🛒</div>
+
+    </div>
+
+  </div>
+
+  <!-- BANNER -->
+  <div class="banner">
+
+    <div class="banner-left"></div>
+
+    <div class="banner-right">
+      <div class="small-banner banner1"></div>
+      <div class="small-banner banner2"></div>
+    </div>
+
+  </div>
+
+  <!-- MENU -->
+  <div class="menu">
+
+    <div class="menu-item">
+      <div class="icon">📱</div>
+      Điện thoại
+    </div>
+
+    <div class="menu-item">
+      <div class="icon">💻</div>
+      Laptop
+    </div>
+
+    <div class="menu-item">
+      <div class="icon">🎧</div>
+      Tai nghe
+    </div>
+
+    <div class="menu-item">
+      <div class="icon">⌚</div>
+      Đồng hồ
+    </div>
+
+    <div class="menu-item">
+      <div class="icon">👕</div>
+      Thời trang
+    </div>
+
+    <div class="menu-item">
+      <div class="icon">🏠</div>
+      Gia dụng
+    </div>
+
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section">
+
+    <div class="section-title">
+      Sản Phẩm Nổi Bật
+    </div>
+
+    <div class="products">
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop">
+        <div class="product-content">
+          <div class="product-name">
+            iPhone 15 Pro Max 256GB Chính Hãng
+          </div>
+          <div class="price">29.990.000đ</div>
+          <div class="sold">Đã bán 3.2k</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop">
+        <div class="product-content">
+          <div class="product-name">
+            Macbook Pro M3 14 inch
+          </div>
+          <div class="price">42.500.000đ</div>
+          <div class="sold">Đã bán 1.1k</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop">
+        <div class="product-content">
+          <div class="product-name">
+            Tai nghe Bluetooth Gaming RGB
+          </div>
+          <div class="price">799.000đ</div>
+          <div class="sold">Đã bán 12k</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop">
+        <div class="product-content">
+          <div class="product-name">
+            Áo thun Local Brand Form Rộng
+          </div>
+          <div class="price">199.000đ</div>
+          <div class="sold">Đã bán 8.4k</div>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop">
+        <div class="product-content">
+          <div class="product-name">
+            Giày Sneaker Thể Thao Nam
+          </div>
+          <div class="price">599.000đ</div>
+          <div class="sold">Đã bán 6.8k</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Shop Demo Clone UI
+  </footer>
+
+</body>
+</html>
